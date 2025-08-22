@@ -1,0 +1,65 @@
+[package]
+name = "fmus-warships"
+version = "1.0.0"
+edition = "2021"
+authors = ["Yusef Ulum"]
+description = "A Rust library for military warship modeling, management, configuration, comparison, and database operations"
+repository = "https://github.com/mexyusef/fmus-warships"
+license = "MIT"
+keywords = ["military", "naval", "warship", "simulation", "modeling"]
+categories = ["simulation", "science", "visualization"]
+readme = "README.md"
+
+[dependencies]
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Async runtime
+tokio = { version = "1.28", features = ["full"] }
+
+# Database connectivity
+sqlx = { version = "0.7", features = ["runtime-tokio-rustls", "postgres", "sqlite", "json", "chrono"], optional = true }
+
+# Math and geometry
+nalgebra = "0.32"
+geo = "0.26"
+
+# Time handling
+chrono = { version = "0.4", features = ["serde"] }
+
+# Logging and diagnostics
+tracing = "0.1"
+tracing-subscriber = "0.3"
+
+# Error handling
+thiserror = "1.0"
+
+# Configuration
+config = "0.13"
+
+# Type utilities
+typed-builder = "0.16"
+strum = { version = "0.25", features = ["derive"] }
+uuid = { version = "1.4", features = ["v4", "serde"] }
+
+[features]
+default = ["database"]
+database = ["dep:sqlx"]
+simulation = []
+ui = []
+full = ["database", "simulation", "ui"]
+
+[dev-dependencies]
+tokio-test = "0.4"
+proptest = "1.2"
+criterion = "0.5"
+
+# [[bench]]
+# name = "simulation"
+# harness = false
+
+# [workspace]
+# members = [
+#     "examples/*",
+# ]
